@@ -1,47 +1,55 @@
 # 進捗
 
-GitHub Issue を作業状態の正本とする方針だが、現環境では `gh` が未認証のため、当面は本ファイルで管理する。
+作業状態は当面このファイルで管理する（cc-repet の Issue API は利用可能になったが、Issue 運用はプロトコル確定後に開始する）。
 
 ## 現在のフェーズ
 
-**P0（初期 AR 技術検証）— ラインA 第1段**（2026-12-13 承認）
+**P0（初期 AR 技術検証）**
+
+### ラインA 第1段（2026-12-13 承認。D52 により実行環境を GitHub Actions に変更）
 
 | # | 作業 | 状態 |
 |---|---|---|
 | ① | cc-repet の初期化（CLAUDE.md・台帳・ADR） | 完了 |
-| ② | Unity の AR 試作（仮モデル。6DoF と 3DoF の自動切替） | 実装済み・未コンパイル（ブランチ feature/p0-ar-prototype） |
-| ③ | Muse で Android APK をビルドし、メモリ・時間を計測 | スクリプト作成済み・未実行（docs/verification/p0-01-android-build.md） |
-| ④ | 実機確認（A73: 3DoF、ARCore 対応端末: 6DoF。画面録画） | 未着手（端末待ち含む） |
+| ② | Unity の AR 試作（仮モデル。6DoF と 3DoF の自動切替） | 実装済み・**未コンパイル**（ブランチ feature/p0-ar-prototype） |
+| ③ | Android APK ビルドと計測 | CI 作成済み・**未実行**（Unity ライセンスの Secrets 登録待ち） |
+| ④ | 実機確認（A73: 3DoF、ARCore 対応端末: 6DoF。画面録画） | 未着手（APK・端末待ち） |
 
 完了条件:
 - 文書骨格と Unity プロジェクトが PR 経由で main に入っている
-- Muse で APK ビルドが成功し計測値を記録（失敗時は原因と代替案を記録）
+- CI で EditMode テストが成功し、APK がビルドされる（失敗時は原因と対策を記録）
 - A73 で 3DoF 簡易 AR、ARCore 対応端末で平面検出・配置・追跡・再配置を確認し、録画で残す
 - 未実行のものは未検証と明記
 
-対象外: 商品モデル（ラインB）、iOS のビルド・署名と Apple 登録、P1 本実装、クラウド・課金。
+### P0-11 エージェント間連携基盤の検証（追加）
 
-## 並行して協議中
+- Muse 側 Step 1 構築中。完了通知と承認の後に REQ-0001 を実施（[verification/muse-integration.md](verification/muse-integration.md)）
+- Claude Code 側: プロトコル草案・依頼案を作成済み
 
-ラインB（商品モデル）に向けて D37（主対象・差別化）→ D38（コア体験）→ D06（画風）の順に協議する。
+### 協議（ラインB の前提）
+
+D37 合意（癒やし＋育成）。次は D38（コア体験）→ D06（画風）→ D07（初期品種）→ D08（素材制作）。以降は推奨案を採用して進め、結果を報告する。
 
 ## ブロッカー・ユーザーへの依頼
 
-- ARCore 対応 Android 端末の用意（候補: 中古 Pixel 7a / 8a。Google Play 搭載の国内版）
-- Muse でのコマンド実行（手順は ③ で提示）
-- `gh` 未認証: Issue / PR の作成可否を確認中
+- **Unity Personal ライセンスの Secrets 登録**（UNITY_LICENSE / UNITY_EMAIL / UNITY_PASSWORD。手順は ADR-0008）
+- ARCore 対応 Android 端末の用意（候補: 中古 Pixel 7a / 8a）
+- Muse の Step 1 構築完了の通知
+- 取り消し: Muse への Android モジュール導入依頼（Unity は Muse で実行しないため不要）
 
 ## 自律判断した軽微事項
 
-- 描画パイプライン: P0 は Built-in（Muse のメモリ・ビルド時間を優先）。計画提示時の「URP 仮採用」から変更。P1 設計で再判断
+- 描画パイプライン: P0 は Built-in。P1 設計で再判断
 - 入力: 旧 Input Manager と Input System の併用
-- Android の最小 API レベル: 29（P0 のみ。対応範囲は P1 で決める）
+- Android の最小 API レベル: 29（P0 のみ）
+- Muse 用の Unity スクリプト（apps/mobile/Tools/muse）は CI 移行に伴い削除
 
 ## 未検証事項
 
-- Muse での Android（IL2CPP・arm64・Gradle）ビルドの成否とメモリ
-- Unity 6000.3.10f1 と AR Foundation 系パッケージの互換性
+- コード全体のコンパイル、パッケージ版（6.3.1）の解決
+- GameCI の 6000.3.10f1 イメージの有無、標準ランナーでの Android ビルドの容量・時間
 - iPhone Air の LiDAR 非搭載（見込み）
 - 国内の AR 対応端末比率（約 8〜9 割は粗い推定）
+- Muse の「Unity 未導入」報告と cc-muse 文書の食い違い
 
 最終更新: 2026-12-13
