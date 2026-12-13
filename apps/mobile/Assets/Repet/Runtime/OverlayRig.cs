@@ -12,6 +12,9 @@ namespace Repet.P0
         private const float BackgroundDistance = 20f;
         private static readonly Vector3 PetPosition = new Vector3(0f, -1.1f, 1.6f);
 
+        /// <summary>ジャイロがないときのカメラの見下ろし角（度）。ペット（床の高さ -1.1）が画面中央付近に来る角度。</summary>
+        private const float NoGyroPitch = 28f;
+
         private P0Bootstrap assets;
         private Camera viewCamera;
         private Transform background;
@@ -68,14 +71,10 @@ namespace Repet.P0
 
             if (useCamera)
             {
-                var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
-                Destroy(quad.GetComponent<Collider>());
-                quad.name = "Camera Background";
-                quad.transform.SetParent(cameraGo.transform, false);
-                quad.transform.localPosition = new Vector3(0f, 0f, BackgroundDistance);
                 rig.webcam = StartBackCamera();
                 var material = new Material(assets.webcamMaterial) { mainTexture = rig.webcam };
-                quad.GetComponent<MeshRenderer>().sharedMaterial = material;
+                GameObject quad = PrimitiveMesh.Create(PrimitiveType.Quad, "Camera Background", cameraGo.transform, material);
+                quad.transform.localPosition = new Vector3(0f, 0f, BackgroundDistance);
                 rig.background = quad.transform;
             }
 
@@ -85,10 +84,19 @@ namespace Repet.P0
             rig.anchor.localRotation = Quaternion.Euler(0f, 180f, 0f);
             ProvisionalPet.Create(rig.anchor, assets.petBodyMaterial, assets.petAccentMaterial);
 
+#if UNITY_WEBGL
+            // WebGL（3D ビューワー）ではジャイロを使わない（ブラウザのセンサー接続エラーを避ける）
+            rig.gyroAvailable = false;
+#else
             rig.gyroAvailable = SystemInfo.supportsGyroscope;
+#endif
             if (rig.gyroAvailable)
             {
                 Input.gyro.enabled = true;
+            }
+            else
+            {
+                rig.viewCamera.transform.localRotation = Quaternion.Euler(NoGyroPitch, 0f, 0f);
             }
 
             rig.startedAt = Time.time;

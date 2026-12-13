@@ -4,7 +4,9 @@
 set -euo pipefail
 
 REPO="${REPO:-/home/hatch/workspace/repositories/cc-repet}"
-WORK="${WORK:-/home/hatch/workspace/tests/cc-repet/mobile}"      # 検証用コピー（Git の作業ツリーを汚さない）
+# 検証用コピー（Git の作業ツリーを汚さない）。永続化領域（/home/hatch）ではパッケージ展開時の所有者変更（fchown）が
+# EPERM になるため、一時領域に置く（2026-12-13 Muse で確認）。VM 交換で消えるが、Library の再生成で復旧する。
+WORK="${WORK:-/root/cc-repet-mobile}"
 OUT_DIR="${OUT_DIR:-/home/hatch/workspace/output/cc-repet}"
 LOG_DIR="${LOG_DIR:-/home/hatch/workspace/logs/cc-repet}"
 UNITY_RUN="${UNITY_RUN:-/home/hatch/bin/unity-run}"
