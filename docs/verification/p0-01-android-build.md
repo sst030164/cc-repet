@@ -1,8 +1,17 @@
-# P0-01 / P0-02: Android ビルドと実機確認の手順
+# P0-01 / P0-02: Android ビルドと実機確認
+
+> **2026-12-13 改訂**: ADR-0007 / 0008 により、Unity のテストとビルドは Muse ではなく GitHub Actions（`.github/workflows/mobile-ci.yml`）で行う。下記の Muse 手順 0〜3 は取り下げ（記録として残す）。
+
+## CI での実行（現行）
+
+1. ユーザーが Secrets（UNITY_LICENSE / UNITY_EMAIL / UNITY_PASSWORD）を登録する
+2. feature ブランチへの push、または Actions 画面の手動実行（workflow_dispatch）で起動
+3. Step Summary に、テスト結果・APK のサイズと SHA-256 が出る。APK は成果物 `repet-p0-apk`（7 日保持）
+
 
 状態: **未実行**（2026-12-13 作成）。実行結果は本ファイル末尾の「結果」に追記する。
 
-## 0. 初回のみ: Muse にリポジトリを取得
+## （取り下げ）0. 初回のみ: Muse にリポジトリを取得
 
 ```bash
 cd /home/hatch/workspace/repositories && git clone https://github.com/sst030164/cc-repet.git
@@ -71,4 +80,4 @@ APK を Windows PC にダウンロードし、端末に導入します（USB の
 
 前回（c171f51）の不具合 2 件（check_env の途中終了、検証用コピーの所有者保持）は e4fa62e で修正済み。
 
-次: ライセンス復旧（cc-muse の restore_environment.sh）→ Android モジュール導入 → テスト再実行。
+次: （方針変更）CI で実行する。Muse での Android モジュール導入は不要。

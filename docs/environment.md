@@ -7,7 +7,8 @@
 | 環境 | 役割 | 備考 |
 |---|---|---|
 | Claude Code on the web | 設計書・ソース・スクリプトの作成、PR 作成 | Linux・2 CPU・GPU なし。Unity / Blender は未導入。`gh` は未認証 |
-| Muse | Blender / Unity のヘッドレス・バッチ実行 | 詳細は cc-muse の docs/environment.md。外部から接続不可、ユーザーが実行 |
+| Muse | Blender による 3D 制作（ADR-0007） | 詳細は cc-muse の docs/environment.md。外部から接続不可。GitHub Issue による非同期依頼（構築中） |
+| GitHub Actions | Unity テスト・Android ビルド（ADR-0008） | 標準ランナーのみ。Secrets 登録後に実行 |
 | ユーザーの Windows PC | 成果物確認、APK の実機導入 | |
 | 実機 | AR 動作確認 | 下表 |
 
@@ -19,7 +20,9 @@
 - Git LFS 未導入。永続化領域は `/home/hatch/`（150 GB）
 - 実績: WebGL ビルドでピーク RSS 約 1.4 GiB、スワップ使用あり
 
-## ARペットで追加が必要なもの（未実施・未検証）
+## Unity をMuseで動かす案（取り下げ・参考）
+
+ADR-0008 により Unity は GitHub Actions で実行する。以下は Muse で実行する場合に必要だったもの。
 
 | 項目 | 内容 |
 |---|---|

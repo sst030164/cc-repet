@@ -6,10 +6,10 @@
 | ID | 時期 | 決めること | 状態 | 内容・メモ | ADR |
 |---|---|---|---|---|---|
 | D01 | P0 | リポジトリ | 合意済み | 新規 cc-repet Monorepo、cc-muse は参照元 | [ADR-0001](decisions/ADR-0001-repository.md) |
-| D02 | P0 | 実行環境 | 合意済み | Claude Code＋Muse＋Windows PC＋実機 | [ADR-0002](decisions/ADR-0002-execution-environment.md) |
+| D02 | P0 | 実行環境 | 変更済み | Claude Code＋Muse（Blender 専任）＋GitHub Actions（Unity）＋Windows PC＋実機。ADR-0007/0008 で改訂 | [ADR-0002](decisions/ADR-0002-execution-environment.md) |
 | D03 | P0 | iOS検証 | 合意済み | Android先行＋macOS CI（Apple登録は別途費用承認） | [ADR-0003](decisions/ADR-0003-ios-verification.md) |
 | D04 | P0 | 対象端末 | 合意済み | iPhone Air＋ARCore対応Android（調達中）、A73は非対応検証機 | [ADR-0004](decisions/ADR-0004-target-devices.md) |
-| D05 | P0 | Unity・AR版 | 検証中 | 候補: Muse導入済み 6000.3.10f1（Unity 6.3 LTS）＋対応する AR Foundation。互換性を P0 で確認 |  |
+| D05 | P0 | Unity・AR版 | 検証中 | 候補: 6000.3.10f1（Unity 6.3 LTS）＋AR Foundation 6.3.1。CI イメージの有無と互換性を P0 で確認 |  |
 | D06 | P0 | 画風 | 未決 | 推奨案: セミリアル（未承認） |  |
 | D07 | P0 | 初期品種・数 | 未決 | 推奨案: 犬猫各1、試作は1匹（未承認） |  |
 | D08 | P0 | 素材制作 | 未決 | 推奨案: 組合せ（未承認）。公開リポジトリのため購入素材の保管場所も要決定 |  |
@@ -18,7 +18,7 @@
 | D11 | P0 | モデル形式 | 未決 | cc-muse の既存規約は Blender→Unity を FBX |  |
 | D12 | P0 | 描画品質 | 未決 |  |  |
 | D13 | P0 | 成果物レビュー | 未決 | 推奨案: 画像動画先行（未承認） |  |
-| D14 | P0 | CI | 未決 |  |  |
+| D14 | P0 | CI | 一部合意 | Unity は GitHub Actions＋GameCI（ADR-0008）。他システムの CI は必要時 |  |  |
 | D15 | P1 | AR操作 | 未決 |  |  |
 | D16 | P1 | 行動制御 | 未決 |  |  |
 | D17 | P1 | UI実装 | 未決 |  |  |
@@ -41,7 +41,7 @@
 | D34 | P5 | 失敗・課金 | 保留 |  |  |
 | D35 | P5 | 写真・モデル保存 | 保留 |  |  |
 | D36 | P6 | AI行動・共有 | 保留 |  |  |
-| D37 | P0 | 主対象・差別化 | 未決 | 次に協議 |  |
+| D37 | P0 | 主対象・差別化 | 合意済み | 癒やし＋育成。収集・任意ミッションは補助（2026-12-13 ユーザー回答） |  |
 | D38 | P0 | コア体験 | 未決 |  |  |
 | D39 | P0/P1 | 動作・音声範囲 | 未決 |  |  |
 | D40 | P1 | 初回体験 | 未決 |  |  |
@@ -55,5 +55,11 @@
 | D48 | P2以降 | 集客 | 保留 |  |  |
 | D49 | P3以降 | 運営サポート | 保留 |  |  |
 | D50 | P1 | AR例外対応 | 一部合意 | 非対応端末は 3DoF 簡易 AR へ自動切替（ADR-0005）。案内・復帰の詳細は未決 | [ADR-0005](decisions/ADR-0005-ar-mode-strategy.md) |
+| D51 | P0 | Muse への依頼を置くリポジトリ | 合意済み（推奨案採用） | cc-repet。Step 1 は Muse 側の構築に合わせて cc-muse でも可 | [ADR-0007](decisions/ADR-0007-agent-collaboration.md) |
+| D52 | P0 | Unity のビルド・テスト環境 | 合意済み | GitHub Actions（標準ランナー）＋GameCI | [ADR-0008](decisions/ADR-0008-unity-ci.md) |
+
+## 運用メモ
+
+- 2026-12-13: ユーザーより「これ以降推奨で進めて」との指示。以降の判断は推奨案を採用し、状態を「合意済み（推奨案採用）」と記録してユーザーに報告する。ただし費用発生・公開・認証変更・外部リポジトリへの書き込み・破壊的変更は引き続き個別承認とする。
 
 最終更新: 2026-12-13
