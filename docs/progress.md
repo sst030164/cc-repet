@@ -1,6 +1,8 @@
 # 進捗
 
-作業状態は当面このファイルで管理する（cc-repet の Issue API は利用可能。Issue 運用はプロトコル確定後に開始する）。
+作業状態は当面このファイルで管理する（cc-repet の Issue / PR API は利用可能。Issue 運用はプロトコル確定後に開始する）。
+
+レビュー中の PR: [#1 P0 第1段](https://github.com/sst030164/cc-repet/pull/1)（AR 試作と Pages 公開の仕組み。Unity・WebGL・実機は未検証）
 
 ## 現在のフェーズ
 
