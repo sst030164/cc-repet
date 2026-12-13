@@ -7,7 +7,7 @@
 ## 決定
 
 1. **Claude Code** をメイン開発エージェントとする。全体設計・開発管理、ユーザーとの協議、計画・タスク分割、Unity・AR アプリ、Web・バックエンド、Muse への作業依頼と成果物レビュー、統合・テスト、設計書・進捗管理を担当する。
-2. **Muse** は Blender を用いた 3D コンテンツ制作（Blender Python の開発・実行、加工・軽量化、リギング・アニメーション、レンダリング画像・動画、品質検証）を担当する。**Unity のビルド・テストは Muse で行わない**（ADR-0008）。
+2. **Muse** は Blender を用いた 3D コンテンツ制作（Blender Python の開発・実行、加工・軽量化、リギング・アニメーション、レンダリング画像・動画、品質検証）を担当する。**Unity のビルド・テストは Muse で行わない**（ADR-0008）。※追記 2 で変更: WebGL ビルドは Muse が担当（ADR-0009）。
 3. 連携は **GitHub Issue による非同期依頼**とする（外部から Muse を起動する公式手段・インバウンド接続が確認できないため）。プロトコルは [agent-task-protocol.md](../agent-task-protocol.md)。
 4. **D51（依頼を置くリポジトリ）: cc-repet を推奨・採用**する。ただし Muse 側の Step 1 は cc-muse で構築中のため、切替は Muse 側と調整してから行う（Step 1 は cc-muse のままでも可）。
 
@@ -39,7 +39,7 @@
 ユーザー確認により、Muse には Unity 6000.3.10f1 が導入済みでライセンスも登録済みと判明した。これを受けて:
 
 - Muse は担当範囲の「3D モデルの品質検証」の一部として、**資産の Unity 取り込み確認**（FBX のインポート、スケール・軸・マテリアル・骨格・アニメーションのログ出力と画像）に Unity を使ってよい。cc-muse の SampleHouseBuilder と同じ手法。
-- アプリ本体（apps/mobile）のテスト・Android / iOS ビルドは引き続き GitHub Actions で行う（ADR-0008）。Muse に Android モジュールは導入しない。
+- アプリ本体（apps/mobile）のテスト・Android / iOS ビルドは引き続き GitHub Actions で行う（ADR-0008）。Muse に Android モジュールは導入しない。※追記 2 で変更: ADR-0008 は廃止。ネイティブビルドの場所は D53 で決める。
 - 理由: Blender → Unity の受け渡し不具合を Muse 側で早期に検出でき、Claude Code の統合作業の手戻りを減らせる。アプリのビルドを Muse に置かないことで、メモリ制約と依頼往復の遅延を避ける。
 
 ## 追記 2（2026-12-13、ADR-0009 / 0010）

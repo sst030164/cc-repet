@@ -25,11 +25,12 @@ ARペットライフ（仮称 Re:Pet）の開発リポジトリ。ルールは�
 
 Issue（または progress.md）→ 作業ブランチ → 実装・テスト → PR（変更理由・実行コマンド・結果・画像動画・残課題・切戻し）→ 視覚・実機レビュー → 承認 → main 統合。
 
-## 環境の役割（ADR-0002 / 0007 / 0008）
+## 環境の役割（ADR-0002 / 0007 / 0009 / 0010）
 
 - Claude Code: メイン開発エージェント（設計・Unity/AR・Web・統合・レビュー・進捗管理）
 - Muse: Blender による 3D 制作専任。依頼は GitHub Issue（[agent-task-protocol.md](docs/agent-task-protocol.md)、ADR-0007）
-- GitHub Actions: Unity のテスト・Android ビルド（ADR-0008）
+- Muse: Unity WebGL ビルド（Pages 公開用 3D ビューワー。ADR-0009）。成果物は cc-repet-artifacts へ（ADR-0010）
+- GitHub Actions: 成果物の検証と GitHub Pages 公開。Unity はビルドしない（ADR-0009）。ネイティブ AR ビルドの場所は D53（未決）
 - ユーザーの Windows PC: 成果物の確認、実機への APK 導入
 - 実機: iPhone Air、ARCore 対応 Android（調達中）、OPPO A73（AR 非対応端末の検証機）
 

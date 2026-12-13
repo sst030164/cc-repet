@@ -45,7 +45,7 @@ sequenceDiagram
 
 連携基盤の完成を待たずに進める作業:
 
-- Claude Code: Unity AR 試作、CI（mobile-ci）、プロトコル設計
+- Claude Code: Unity AR 試作、WebGL 公開の仕組み（pages / tools-ci）、プロトコル設計
 - ユーザー × Claude Code: D38（コア体験）→ D06（画風）→ D07（初期品種）→ D08（素材制作）
 - Muse: Step 1 構築、Blender による制作方式の調査（P0-03 の下準備）
 
