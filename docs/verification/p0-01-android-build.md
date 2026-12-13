@@ -1,12 +1,6 @@
 # P0-01 / P0-02: Android ビルドと実機確認
 
-> **2026-12-13 改訂**: ADR-0007 / 0008 により、Unity のテストとビルドは Muse ではなく GitHub Actions（`.github/workflows/mobile-ci.yml`）で行う。下記の Muse 手順 0〜3 は取り下げ（記録として残す）。
-
-## CI での実行（現行）
-
-1. ユーザーが Secrets（UNITY_LICENSE / UNITY_EMAIL / UNITY_PASSWORD）を登録する
-2. feature ブランチへの push、または Actions 画面の手動実行（workflow_dispatch）で起動
-3. Step Summary に、テスト結果・APK のサイズと SHA-256 が出る。APK は成果物 `repet-p0-apk`（7 日保持）
+> **2026-12-13 再改訂**: GitHub Actions での Unity ビルド（ADR-0008）は廃止。WebGL は Muse でビルドして Pages に公開（ADR-0009、[pages-publish.md](pages-publish.md)）。**ネイティブ（Android / iOS）ビルドの場所は D53 で決める（MVP 必須・未決）**。下記の Muse 手順は Android モジュール導入前の記録。EditMode テストは `tools/muse/run_editmode_tests.sh` で実行する。
 
 
 状態: **未実行**（2026-12-13 作成）。実行結果は本ファイル末尾の「結果」に追記する。

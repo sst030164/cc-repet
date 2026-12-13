@@ -25,6 +25,10 @@ namespace Repet.P0
         {
             Application.targetFrameRate = 60;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
+#if UNITY_WEBGL
+            // WebGL は 3D ビューワー・デモ用（ADR-0009）。AR とカメラは使わない
+            UiText.UseEnglish = true;
+#endif
             var hud = gameObject.AddComponent<StatusHud>();
 
             ArAvailability availability = ArAvailability.Unsupported;
@@ -52,7 +56,7 @@ namespace Repet.P0
 
         private static IEnumerator CheckAr(System.Action<ArAvailability> done)
         {
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_WEBGL
             done(ArAvailability.Unsupported);
             yield break;
 #else
@@ -100,6 +104,9 @@ namespace Repet.P0
             }
 
             done(granted);
+#elif UNITY_WEBGL && !UNITY_EDITOR
+            done(false);
+            yield break;
 #elif UNITY_IOS && !UNITY_EDITOR
             yield return Application.RequestUserAuthorization(UserAuthorization.WebCam);
             done(Application.HasUserAuthorization(UserAuthorization.WebCam));

@@ -27,9 +27,11 @@ namespace Repet.P0
 
         public Transform PetAnchor => anchor;
 
-        public string ModeLabel => useCamera ? "簡易 AR（3DoF）" : "カメラなし表示";
+        public string ModeLabel => useCamera
+            ? UiText.Pick("簡易 AR（3DoF）", "Simple AR (3DoF)")
+            : UiText.Pick("カメラなし表示", "3D viewer");
 
-        public string ResetLabel => "正面に戻す";
+        public string ResetLabel => UiText.Pick("正面に戻す", "Reset view");
 
         public string Status
         {
@@ -37,7 +39,9 @@ namespace Repet.P0
             {
                 if (!useCamera)
                 {
-                    return "カメラを使えないため、背景なしで表示しています";
+                    return UiText.Pick(
+                        "カメラを使えないため、背景なしで表示しています",
+                        "Click: pet / Drag: rotate / Wheel: zoom (no AR on the web)");
                 }
 
                 return gyroAvailable

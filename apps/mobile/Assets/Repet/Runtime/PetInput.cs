@@ -49,12 +49,53 @@ namespace Repet.P0
             {
                 HandleTap(Input.GetTouch(0).position);
             }
-#if UNITY_EDITOR
-            else if (Input.touchCount == 0 && Input.GetMouseButtonUp(0))
+            else if (Input.touchCount == 0 && Input.mousePresent)
             {
-                HandleTap(Input.mousePosition);
+                HandleMouse();
             }
-#endif
+        }
+
+        private const float TapThresholdPixels = 12f;
+        private bool mouseDown;
+        private Vector2 mouseDownPosition;
+        private Vector2 lastMousePosition;
+
+        /// <summary>マウス操作（WebGL・Editor）: クリック＝タップ、横ドラッグ＝回転、ホイール＝拡大縮小。</summary>
+        private void HandleMouse()
+        {
+            Vector2 position = Input.mousePosition;
+            Transform anchor = Rig.PetAnchor;
+
+            if (Input.GetMouseButtonDown(0))
+            {
+                mouseDown = true;
+                mouseDownPosition = position;
+                lastMousePosition = position;
+            }
+            else if (mouseDown && Input.GetMouseButton(0))
+            {
+                if (anchor != null && !GestureMath.IsTap(mouseDownPosition, position, TapThresholdPixels))
+                {
+                    float yaw = GestureMath.DragYawDegrees(position.x - lastMousePosition.x, Screen.width);
+                    anchor.localRotation = Quaternion.Euler(0f, anchor.localEulerAngles.y + yaw, 0f);
+                }
+
+                lastMousePosition = position;
+            }
+            else if (mouseDown && Input.GetMouseButtonUp(0))
+            {
+                mouseDown = false;
+                if (GestureMath.IsTap(mouseDownPosition, position, TapThresholdPixels))
+                {
+                    HandleTap(position);
+                }
+            }
+
+            float wheel = Input.mouseScrollDelta.y;
+            if (anchor != null && Mathf.Abs(wheel) > 0.01f)
+            {
+                anchor.localScale = Vector3.one * GestureMath.WheelScale(anchor.localScale.x, wheel);
+            }
         }
 
         private void HandleTwoFinger(Touch a, Touch b)

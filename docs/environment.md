@@ -7,8 +7,8 @@
 | 環境 | 役割 | 備考 |
 |---|---|---|
 | Claude Code on the web | 設計書・ソース・スクリプトの作成、PR 作成 | Linux・2 CPU・GPU なし。Unity / Blender は未導入。`gh` は未認証 |
-| Muse | Blender による 3D 制作（ADR-0007） | 詳細は cc-muse の docs/environment.md。外部から接続不可。GitHub Issue による非同期依頼（構築中） |
-| GitHub Actions | Unity テスト・Android ビルド（ADR-0008） | 標準ランナーのみ。Secrets 登録後に実行 |
+| Muse | Blender による 3D 制作、Unity WebGL ビルド（ADR-0007 / 0009） | 詳細は cc-muse の docs/environment.md。外部から接続不可。GitHub Issue による非同期依頼（構築中）。成果物は cc-repet-artifacts へ（ADR-0010） |
+| GitHub Actions | 成果物の検証と Pages 公開、tools のテスト（ADR-0009） | 標準ランナーのみ。Unity はビルドしない |
 | ユーザーの Windows PC | 成果物確認、APK の実機導入 | |
 | 実機 | AR 動作確認 | 下表 |
 
@@ -20,9 +20,9 @@
 - Git LFS 未導入。永続化領域は `/home/hatch/`（150 GB）
 - 実績: WebGL ビルドでピーク RSS 約 1.4 GiB、スワップ使用あり
 
-## Unity をMuseで動かす案（取り下げ・参考）
+## Muse でネイティブビルドを行う場合（D53 の候補・未決）
 
-ADR-0008 により Unity は GitHub Actions で実行する。以下は Muse で実行する場合に必要だったもの。
+Muse の Unity は WebGL のみ導入済み。ネイティブ（Android）ビルドを Muse で行う場合（D53 の候補）に必要なもの:
 
 | 項目 | 内容 |
 |---|---|

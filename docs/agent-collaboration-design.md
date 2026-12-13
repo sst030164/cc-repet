@@ -8,8 +8,8 @@ ADR-0007 の具体化。役割・責任・承認の流れを定義する。依�
 |---|---|---|
 | ユーザー | 方針・承認・費用・公開の判断。Muse とのチャット窓口。ラベル付与（実行の許可） | すべて |
 | Claude Code | 設計・計画、Unity / AR / Web / バックエンド開発、Muse への依頼作成、成果物レビュー、統合・テスト、文書・進捗管理 | cc-repet への push・Issue / PR 作成（承認範囲内） |
-| Muse | Blender による 3D 制作、Blender Python、加工・軽量化、リグ・アニメーション、画像・動画、品質検証 | 依頼された範囲の実行と成果物の返却（Step 2 以降） |
-| GitHub Actions | Unity の EditMode テストと APK ビルド（ADR-0008） | 読み取りのみ（contents: read） |
+| Muse | Blender による 3D 制作、Blender Python、加工・軽量化、リグ・アニメーション、画像・動画、品質検証（Unity 取り込み確認を含む）、**Unity WebGL ビルド**（ADR-0009） | 依頼された範囲の実行。成果物は成果物専用リポジトリ（cc-repet-artifacts）にだけ push（ADR-0010） |
+| GitHub Actions | 成果物の検証と GitHub Pages への公開（Unity はビルドしない。ADR-0009）、tools のテスト | 読み取り＋Pages デプロイのみ |
 
 ## 2. 流れ
 
@@ -26,7 +26,7 @@ sequenceDiagram
   M->>G: 定期確認で検出（15 分間隔）
   M->>M: Blender 実行・自己検証
   M-->>U: Step 1: Muse チャットへ報告
-  M->>G: Step 2 以降: 作業ブランチへ成果物 push・報告コメント
+  M->>G: Step 2 以降: cc-repet-artifacts へ成果物 push・報告コメント
   C->>G: 成果物取得・レビュー・PR
   C->>U: レビュー結果・統合判断
 ```
@@ -36,7 +36,7 @@ sequenceDiagram
 | 段階 | 内容 | Claude Code の作業 | 合格条件 |
 |---|---|---|---|
 | Step 1 | 依頼の伝達 | 依頼 Issue の作成（承認後） | Muse が検出・実行し、チャットに所定形式で報告。GitHub への書き込みなし |
-| Step 2 | 成果物の返却 | 取得・検証・PR 作成 | Muse が専用ブランチへ push。SHA-256 が報告と一致 |
+| Step 2 | 成果物の返却（題材: WebGL ビルド） | 取得・検証・Pages 公開の確認 | Muse が cc-repet-artifacts へ push。マニフェスト検証に合格 |
 | Step 3 | 双方向 | レビュー・修正依頼・統合 | 修正依頼から再提出まで 1 往復完了 |
 
 詳細と記録は [verification/muse-integration.md](verification/muse-integration.md)。

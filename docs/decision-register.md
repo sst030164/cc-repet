@@ -6,7 +6,7 @@
 | ID | 時期 | 決めること | 状態 | 内容・メモ | ADR |
 |---|---|---|---|---|---|
 | D01 | P0 | リポジトリ | 合意済み | 新規 cc-repet Monorepo、cc-muse は参照元 | [ADR-0001](decisions/ADR-0001-repository.md) |
-| D02 | P0 | 実行環境 | 変更済み | Claude Code＋Muse（Blender 専任）＋GitHub Actions（Unity）＋Windows PC＋実機。ADR-0007/0008 で改訂 | [ADR-0002](decisions/ADR-0002-execution-environment.md) |
+| D02 | P0 | 実行環境 | 変更済み | Claude Code＋Muse（Blender・Unity WebGL）＋GitHub Actions（検証・Pages 公開）＋Windows PC＋実機。ADR-0007/0009/0010 で改訂 | [ADR-0002](decisions/ADR-0002-execution-environment.md) |
 | D03 | P0 | iOS検証 | 合意済み | Android先行＋macOS CI（Apple登録は別途費用承認） | [ADR-0003](decisions/ADR-0003-ios-verification.md) |
 | D04 | P0 | 対象端末 | 合意済み | iPhone Air＋ARCore対応Android（調達中）、A73は非対応検証機 | [ADR-0004](decisions/ADR-0004-target-devices.md) |
 | D05 | P0 | Unity・AR版 | 検証中 | 候補: 6000.3.10f1（Unity 6.3 LTS）＋AR Foundation 6.3.1。CI イメージの有無と互換性を P0 で確認 |  |
@@ -17,8 +17,8 @@
 | D10 | P0 | 骨格 | 未決 | 推奨案: 犬猫別共通を検証（未承認） |  |
 | D11 | P0 | モデル形式 | 未決 | cc-muse の既存規約は Blender→Unity を FBX |  |
 | D12 | P0 | 描画品質 | 未決 |  |  |
-| D13 | P0 | 成果物レビュー | 未決 | 推奨案: 画像動画先行（未承認） |  |
-| D14 | P0 | CI | 一部合意 | Unity は GitHub Actions＋GameCI（ADR-0008）。他システムの CI は必要時 |  |  |
+| D13 | P0 | 成果物レビュー | 一部合意 | Unity WebGL の 3D ビューワーを GitHub Pages で公開（ADR-0009）。画像・動画も併用 |  |
+| D14 | P0 | CI | 一部合意 | Actions では Unity をビルドしない。Pages 公開と成果物検証を Actions で行う（ADR-0009）。他システムの CI は必要時 |  |  |
 | D15 | P1 | AR操作 | 未決 |  |  |
 | D16 | P1 | 行動制御 | 未決 |  |  |
 | D17 | P1 | UI実装 | 未決 |  |  |
@@ -56,7 +56,9 @@
 | D49 | P3以降 | 運営サポート | 保留 |  |  |
 | D50 | P1 | AR例外対応 | 一部合意 | 非対応端末は 3DoF 簡易 AR へ自動切替（ADR-0005）。案内・復帰の詳細は未決 | [ADR-0005](decisions/ADR-0005-ar-mode-strategy.md) |
 | D51 | P0 | Muse への依頼を置くリポジトリ | 合意済み（推奨案採用） | cc-repet。Step 1 は Muse 側の構築に合わせて cc-muse でも可 | [ADR-0007](decisions/ADR-0007-agent-collaboration.md) |
-| D52 | P0 | Unity のビルド・テスト環境 | 合意済み | GitHub Actions（標準ランナー）＋GameCI | [ADR-0008](decisions/ADR-0008-unity-ci.md) |
+| D52 | P0 | Unity WebGL の Pages 公開方式 | 合意済み（変更済み） | B: Muse でビルド → Actions で検証・公開（ADR-0008 の A 方式は廃止） | [ADR-0009](decisions/ADR-0009-pages-publish.md) |
+| D53 | P0/P1 | ネイティブ AR ビルド（iOS / Android）の場所 | 未決（MVP 必須） | 候補: Muse に Android モジュール追加／Actions（Secrets 必要）／Windows PC／macOS CI（iOS）。P1 開始前に決める |  |
+| D54 | P0 | Muse からの成果物受け渡し | 合意済み | 成果物専用の公開リポジトリ＋そのリポジトリ専用の書き込み Deploy Key | [ADR-0010](decisions/ADR-0010-artifact-handoff.md) |
 
 ## 運用メモ
 

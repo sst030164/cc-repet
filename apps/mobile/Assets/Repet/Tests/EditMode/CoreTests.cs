@@ -39,6 +39,28 @@ namespace Repet.Core.Tests
         }
 
         [Test]
+        public void DragAcrossFullWidthIsOneTurn()
+        {
+            Assert.AreEqual(-360f, GestureMath.DragYawDegrees(800f, 800f), 1e-3f);
+            Assert.AreEqual(0f, GestureMath.DragYawDegrees(10f, 0f), 1e-6f);
+        }
+
+        [Test]
+        public void WheelScalesAndClamps()
+        {
+            Assert.AreEqual(1.1f, GestureMath.WheelScale(1f, 1f), 1e-4f);
+            Assert.AreEqual(GestureMath.MaxScale, GestureMath.WheelScale(1f, 100f), 1e-4f);
+            Assert.AreEqual(GestureMath.MinScale, GestureMath.WheelScale(1f, -100f), 1e-4f);
+        }
+
+        [Test]
+        public void TapThreshold()
+        {
+            Assert.IsTrue(GestureMath.IsTap(Vector2.zero, new Vector2(5f, 5f), 12f));
+            Assert.IsFalse(GestureMath.IsTap(Vector2.zero, new Vector2(20f, 0f), 12f));
+        }
+
+        [Test]
         public void TwistCounterClockwiseIsPositive()
         {
             float angle = GestureMath.TwistDegrees(Vector2.zero, Vector2.right, Vector2.zero, Vector2.up);
@@ -98,6 +120,23 @@ namespace Repet.Core.Tests
         public void CoverRejectsInvalidInput()
         {
             Assert.AreEqual(Vector2.one, OverlayMath.CoverScale(0f, 1f, 640, 480, 0, false));
+        }
+    }
+
+    public class UiTextTests
+    {
+        [TearDown]
+        public void Reset()
+        {
+            UiText.UseEnglish = false;
+        }
+
+        [Test]
+        public void PicksByLanguage()
+        {
+            Assert.AreEqual("あ", UiText.Pick("あ", "a"));
+            UiText.UseEnglish = true;
+            Assert.AreEqual("a", UiText.Pick("あ", "a"));
         }
     }
 

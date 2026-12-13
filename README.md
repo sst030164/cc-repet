@@ -13,6 +13,9 @@
 .
 ├── CLAUDE.md                 # 共通の開発規則
 ├── apps/mobile/              # Unity（P0 試作）
+├── tools/pages/              # WebGL 成果物のマニフェスト作成・検証
+├── tools/muse/               # Muse で実行するテスト・WebGL ビルド・成果物 push
+├── .github/workflows/        # pages（検証して Pages 公開）、tools-ci
 ├── docs/
 │   ├── decision-register.md  # 意思決定台帳（D01〜D50）
 │   ├── decisions/            # ADR

@@ -1,0 +1,103 @@
+# Muse がビルドした Unity WebGL（3D ビューワー）を検証して GitHub Pages に公開する（ADR-0009 / ADR-0010）。
+#
+# - このワークフローは Unity をビルドしない。Unity のライセンス・認証情報を使わない。
+# - 手動実行（workflow_dispatch）のみ。実行することが公開の承認になる。
+# - 成果物は成果物専用リポジトリ（公開）から、指定したコミット SHA で認証なしに取得する。
+# - 公開前に検証すること: マニフェストの形式、ファイルの過不足、SHA-256、許可した拡張子とサイズ、
+#   build_id とディレクトリ名の一致、ソースが cc-repet で、そのコミットが main に含まれること。
+name: pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_commit:
+        description: "成果物リポジトリのコミット SHA（40 桁）"
+        required: true
+        type: string
+      build_id:
+        description: "build_id（例: 20261213T090000Z-0123456）"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  ARTIFACTS_REPO: sst030164/cc-repet-artifacts
+  SOURCE_REPO: sst030164/cc-repet
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate inputs
+        env:
+          ARTIFACT_COMMIT: ${{ inputs.artifact_commit }}
+          BUILD_ID: ${{ inputs.build_id }}
+        run: |
+          [[ "$ARTIFACT_COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "artifact_commit は 40 桁の SHA で指定してください"; exit 1; }
+          [[ "$BUILD_ID" =~ ^[0-9]{8}T[0-9]{6}Z-[0-9a-f]{7,40}$ ]] || { echo "build_id の形式が不正です"; exit 1; }
+
+      - name: Checkout cc-repet main (tools and history)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Checkout artifacts at the given commit
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.ARTIFACTS_REPO }}
+          ref: ${{ inputs.artifact_commit }}
+          path: artifacts
+          sparse-checkout: builds/${{ inputs.build_id }}
+          persist-credentials: false
+
+      - name: Verify manifest and source commit
+        env:
+          ARTIFACT_COMMIT: ${{ inputs.artifact_commit }}
+          BUILD_ID: ${{ inputs.build_id }}
+        run: |
+          set -euo pipefail
+          [ "$(git -C artifacts rev-parse HEAD)" = "$ARTIFACT_COMMIT" ] || { echo "成果物のコミットが一致しません"; exit 1; }
+          build_dir="artifacts/builds/$BUILD_ID"
+          python3 -I tools/pages/webgl_manifest.py verify --build-dir "$build_dir" \
+            --expect-build-id "$BUILD_ID" --expect-source-repo "$SOURCE_REPO"
+          source_commit=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["source"]["commit"])' "$build_dir/manifest.json")
+          git cat-file -e "${source_commit}^{commit}" || { echo "ソースコミットが cc-repet にありません: $source_commit"; exit 1; }
+          git merge-base --is-ancestor "$source_commit" origin/main || { echo "ソースコミットが main に含まれていません: $source_commit"; exit 1; }
+          mkdir -p _site
+          cp -R "$build_dir/webgl/." _site/
+          cp "$build_dir/manifest.json" _site/repet-manifest.json
+          {
+            echo "## 公開する WebGL ビルド（検証済み）"
+            echo "- build_id: $BUILD_ID"
+            echo "- 成果物コミット: $ARTIFACTS_REPO@$ARTIFACT_COMMIT"
+            echo "- ソースコミット: $SOURCE_REPO@$source_commit（main に含まれることを確認）"
+            echo "- manifest.json sha256: $(sha256sum "$build_dir/manifest.json" | cut -d' ' -f1)"
+            echo "- ファイル数: $(find _site -type f | wc -l)、合計: $(du -sb _site | cut -f1) bytes"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -66,6 +66,20 @@ Claude Code → GitHub Issue → Muse の依頼伝達を検証する（Step 1）
 - 秘密情報・トークンを報告に含めること
 ```
 
+## Step 2 の題材（2026-12-13 決定、ADR-0010）
+
+Step 2 では、Blender のサンプルではなく **Unity WebGL ビルドの受け渡し**を題材にする（[pages-publish.md](pages-publish.md)）。
+
+| # | 合格条件 |
+|---|---|
+| 1 | Muse が指定コミットで build_webgl.sh を実行し、終了コード 0 |
+| 2 | publish_webgl.sh で cc-repet-artifacts に push され、ARTIFACT_COMMIT が報告される |
+| 3 | Muse が cc-repet に書き込んでいない（cc-repet の push 履歴で確認） |
+| 4 | Claude Code が成果物を取得し、webgl_manifest.py verify が合格する |
+| 5 | pages.yml の手動実行で検証・公開が成功し、ブラウザで表示できる |
+
+前提: 成果物リポジトリの作成、Deploy Key の登録、Pages の有効化（pages-publish.md の 1）。
+
 ## 結果
 
 （未実施）

@@ -25,7 +25,7 @@ namespace Repet.P0
         {
             if (Rig == null)
             {
-                GUI.Label(new Rect(20, 40, Screen.width - 40, 200), "準備しています…", Style());
+                GUI.Label(new Rect(20, 40, Screen.width - 40, 200), Repet.Core.UiText.Pick("準備しています…", "Loading..."), Style());
                 return;
             }
 

@@ -41,3 +41,8 @@
 - Muse は担当範囲の「3D モデルの品質検証」の一部として、**資産の Unity 取り込み確認**（FBX のインポート、スケール・軸・マテリアル・骨格・アニメーションのログ出力と画像）に Unity を使ってよい。cc-muse の SampleHouseBuilder と同じ手法。
 - アプリ本体（apps/mobile）のテスト・Android / iOS ビルドは引き続き GitHub Actions で行う（ADR-0008）。Muse に Android モジュールは導入しない。
 - 理由: Blender → Unity の受け渡し不具合を Muse 側で早期に検出でき、Claude Code の統合作業の手戻りを減らせる。アプリのビルドを Muse に置かないことで、メモリ制約と依頼往復の遅延を避ける。
+
+## 追記 2（2026-12-13、ADR-0009 / 0010）
+
+- Muse の担当に **Unity WebGL ビルド**（Pages 公開用の 3D ビューワー・デモ）を加える。ネイティブ AR ビルドは D53 で別途決める。
+- Muse の成果物の返却先は成果物専用リポジトリ（ADR-0010）。cc-repet への書き込みは与えない。
