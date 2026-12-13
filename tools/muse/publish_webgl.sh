@@ -18,11 +18,17 @@ BUILD_DIR="$OUT_DIR/webgl/$BUILD_ID"
 python3 -I "$REPO/tools/pages/webgl_manifest.py" verify --build-dir "$BUILD_DIR"
 
 export GIT_SSH_COMMAND="ssh -i $ARTIFACTS_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+REMOTE_URL="git@github.com:${ARTIFACTS_SLUG}.git"
+# 成果物リポジトリに main がない（空のリポジトリ）場合は止める。README 付きで作成するか、初期コミットを 1 つ入れておく
+git ls-remote --exit-code --heads "$REMOTE_URL" main >/dev/null || die "成果物リポジトリに main がありません（初期コミットを作成してください）"
 if [ ! -d "$ARTIFACTS_CLONE/.git" ]; then
-  git clone --depth 1 "git@github.com:${ARTIFACTS_SLUG}.git" "$ARTIFACTS_CLONE"
+  git init --quiet "$ARTIFACTS_CLONE"
+  git -C "$ARTIFACTS_CLONE" remote add origin "$REMOTE_URL"
 fi
-git -C "$ARTIFACTS_CLONE" fetch --quiet --depth 1 origin main
-git -C "$ARTIFACTS_CLONE" checkout --quiet -B main origin/main
+[ "$(git -C "$ARTIFACTS_CLONE" remote get-url origin)" = "$REMOTE_URL" ] || die "成果物クローンの origin が想定と異なります"
+# 浅いクローンでも確実に main を取得する（fetch の refspec を明示）
+git -C "$ARTIFACTS_CLONE" fetch --quiet --depth 1 origin "+refs/heads/main:refs/remotes/origin/main"
+git -C "$ARTIFACTS_CLONE" checkout --quiet -B main refs/remotes/origin/main
 [ -z "$(git -C "$ARTIFACTS_CLONE" status --porcelain)" ] || die "成果物リポジトリの作業ツリーがクリーンではありません"
 
 DEST="$ARTIFACTS_CLONE/builds/$BUILD_ID"

@@ -128,14 +128,10 @@ namespace Repet.P0
 
         private static void Part(PrimitiveType type, Transform parent, Material material, Vector3 position, Vector3 euler, Vector3 scale)
         {
-            var go = GameObject.CreatePrimitive(type);
-            Destroy(go.GetComponent<Collider>());
-            go.transform.SetParent(parent, false);
+            GameObject go = PrimitiveMesh.Create(type, type.ToString(), parent, material);
             go.transform.localPosition = position;
             go.transform.localEulerAngles = euler;
             go.transform.localScale = scale;
-            var renderer = go.GetComponent<MeshRenderer>();
-            renderer.sharedMaterial = material;
         }
     }
 }

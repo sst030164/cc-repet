@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #8c99a6; }
+    #unity-canvas { display: block; width: 100vw; height: 100vh; touch-action: none; outline: none; }
+    #status {
+      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      font: 15px system-ui, sans-serif; color: #fff; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Re:Pet P0 3D viewer (WebGL). AR is not available on the web. Responsive template: canvas fills the window. -->
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="status">Loading…</div>
+  <script>
+    (function () {
+    var buildUrl = "Build";
+    // window.status と衝突しないよう、即時関数の中で別名を使う
+    var statusEl = document.getElementById("status");
+    var config = {
+      dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+      frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      matchWebGLToCanvasSize: true,
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    };
+    var script = document.createElement("script");
+    script.src = buildUrl + "/{{{ LOADER_FILENAME }}}";
+    script.onload = function () {
+      createUnityInstance(document.getElementById("unity-canvas"), config, function (progress) {
+        statusEl.textContent = "Loading… " + Math.round(progress * 100) + "%";
+      }).then(function () {
+        statusEl.remove();
+      }).catch(function (error) {
+        statusEl.textContent = "Failed to load: " + error;
+      });
+    };
+    script.onerror = function () { statusEl.textContent = "Failed to load the loader script."; };
+    document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

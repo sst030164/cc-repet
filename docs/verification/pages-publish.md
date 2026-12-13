@@ -74,4 +74,27 @@ Muse での作成と Actions での検証は同じスクリプトで行う。テ
 
 ## 結果
 
-（未実施）
+### 2026-12-13 1回目（Muse ビルド。公開せず）
+
+| 項目 | 結果 |
+|---|---|
+| ソース | cc-repet main `5aa8496f680c297c709c41ade7aebef1180366fd`（PR #1 のマージ） |
+| EditMode テスト（Muse） | **26 件すべて合格**（失敗 0、スキップ 0）。Unity のコンパイル成功を初確認 |
+| WebGL ビルド（Muse） | 成功（エラー 0・警告 0）、17 ファイル、44,597,758 bytes（wasm 37 MB）、約 19 分 50 秒 |
+| 成果物 | build_id `20261213T121414Z-5aa8496`、cc-repet-artifacts `34cda2eb9dd7c35f05fb1440ba2fd5c6570cf1de` |
+| 独立検証（Claude Code） | webgl_manifest.py verify 合格、ソースコミットが main に含まれることを確認 |
+| 表示確認（Claude Code、ヘッドレス Chrome + SwiftShader、480×800） | 起動・3D ビューワー表示・60 fps・クリック／ドラッグ操作は動作。**不具合 3 件で公開見送り** |
+
+見つかった不具合（PR #2 で修正）:
+
+1. ペットが画面下端に寄り、ボタンに隠れる（ジャイロなしでカメラが水平のまま）→ ジャイロなし時にカメラを 28° 見下ろす
+2. 標準テンプレートの描画領域が 960×600 固定で、縦長画面で左右が切れ HUD の文字が見切れる → 画面いっぱいの専用テンプレート（Assets/WebGLTemplates/Repet）。差し替え後の表示を確認済み
+3. `CapsuleCollider` / `SphereCollider` が存在しないというエラー（CreatePrimitive が付ける Collider が WebGL のコード除去で削除）→ Collider を付けない基本図形の生成に変更
+4. （軽微）WebGL でのジャイロ接続によるセンサーエラー、ファビコン 404 → WebGL ではジャイロを使わない、空のアイコンを指定
+
+Muse 側で発生し対処された事項（スクリプトに反映）:
+
+- 永続化領域での fchown EPERM により EditMode テストが失敗 → 検証用コピーの既定を `/root/cc-repet-mobile` に変更
+- 成果物リポジトリが空で main がなかった → Muse が初期コミット `146529d` を作成。publish_webgl.sh は main がない場合に明示的に停止し、fetch の refspec を明示するよう変更
+
+観察: ビルド時間（約 20 分）とサイズ（44.6 MB）は cc-muse のサンプル（約 5 分）より大きい。AR 関連パッケージと IL2CPP によるものと推定（未分析）。P1 でコード除去レベル等を検討する。

@@ -37,7 +37,9 @@ namespace Repet.P0.EditorTools
                 PlayerSettings.WebGL.linkerTarget = WebGLLinkerTarget.Wasm;
                 PlayerSettings.WebGL.decompressionFallback = false;
                 PlayerSettings.WebGL.dataCaching = true;
-                Debug.Log($"{Log} WebGL settings: threads=false compression=Disabled linker=Wasm");
+                // 画面いっぱいに広がるテンプレート（Assets/WebGLTemplates/Repet）。標準テンプレートは 960x600 固定で縦長画面からはみ出す
+                PlayerSettings.WebGL.template = "PROJECT:Repet";
+                Debug.Log($"{Log} WebGL settings: threads=false compression=Disabled linker=Wasm template={PlayerSettings.WebGL.template}");
             });
         }
 
