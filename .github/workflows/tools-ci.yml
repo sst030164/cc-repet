@@ -1,0 +1,25 @@
+# tools/（マニフェスト検証・Muse 用スクリプト）のテスト。Unity は使わない。
+name: tools-ci
+
+on:
+  push:
+    branches: [main, "feature/**"]
+    paths: ["tools/**", ".github/workflows/tools-ci.yml", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["tools/**", ".github/workflows/tools-ci.yml", ".github/workflows/pages.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Manifest tool unit tests
+        run: python3 -m unittest discover -s tools/pages -p 'test_*.py' -v
+      - name: ShellCheck
+        run: shellcheck -x -e SC1091 -e SC2034 tools/muse/*.sh

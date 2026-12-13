@@ -25,13 +25,15 @@ ARペットライフ（仮称 Re:Pet）の開発リポジトリ。ルールは�
 
 Issue（または progress.md）→ 作業ブランチ → 実装・テスト → PR（変更理由・実行コマンド・結果・画像動画・残課題・切戻し）→ 視覚・実機レビュー → 承認 → main 統合。
 
-## 環境の役割（ADR-0002）
+## 環境の役割（ADR-0002 / 0007 / 0009 / 0010）
 
-- Claude Code on the web: ソース・文書・スクリプトの開発、PR 作成
-- Muse（Linux・GUI/GPUなし・空きメモリ少）: Blender / Unity のヘッドレス・バッチ実行（ユーザーが実行）
+- Claude Code: メイン開発エージェント（設計・Unity/AR・Web・統合・レビュー・進捗管理）
+- Muse: Blender による 3D 制作専任。依頼は GitHub Issue（[agent-task-protocol.md](docs/agent-task-protocol.md)、ADR-0007）
+- Muse: Unity WebGL ビルド（Pages 公開用 3D ビューワー。ADR-0009）。成果物は cc-repet-artifacts へ（ADR-0010）
+- GitHub Actions: 成果物の検証と GitHub Pages 公開。Unity はビルドしない（ADR-0009）。ネイティブ AR ビルドの場所は D53（未決）
 - ユーザーの Windows PC: 成果物の確認、実機への APK 導入
 - 実機: iPhone Air、ARCore 対応 Android（調達中）、OPPO A73（AR 非対応端末の検証機）
 
-Muse 上の制約・コマンドは cc-muse リポジトリの CLAUDE.md / docs/environment.md に従う（Unity は必ず `unity-run` 経由、Blender と Unity を並列実行しない、ライセンス回避を行わない）。
+Muse への依頼内容は cc-muse の CLAUDE.md / docs/environment.md の制約（メモリ・ヘッドレス・ライセンス回避の禁止）に合わせる。Muse への依頼 Issue の作成・ラベル付与はユーザー承認後に行う。
 
 各システム直下の CLAUDE.md（例: apps/mobile/CLAUDE.md）は、そのシステムを作成した時点で追加する。

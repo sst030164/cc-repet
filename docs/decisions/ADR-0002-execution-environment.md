@@ -1,6 +1,6 @@
 # ADR-0002: D02 実行環境の役割分担
 
-- 状態: 合意済み
+- 状態: 変更済み（ADR-0007・ADR-0009・ADR-0010 で改訂。Muse は Blender と Unity WebGL ビルド、Pages 公開は GitHub Actions。ADR-0008 は廃止）
 - 日付: 2026-12-13
 - 決定者: ユーザー（協議に基づく）
 
