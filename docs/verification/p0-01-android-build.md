@@ -62,4 +62,13 @@ APK を Windows PC にダウンロードし、端末に導入します（USB の
 
 ## 結果
 
-（未実行）
+### 2026-12-13 1回目（Muse・ユーザー実行、コミット e4fa62e）
+
+| 手順 | 結果 |
+|---|---|
+| check_env.sh | 終了 0。PlaybackEngines は LinuxStandaloneSupport・WebGLSupport のみ。AndroidPlayer・SDK・NDK・OpenJDK・java なし。ANDROID_/JAVA_ 環境変数なし。MemAvailable 約 1.5 GiB |
+| run_editmode_tests.sh | 終了 198（Unity ライセンス無効。VM 交換によるもの）。所要 4 秒、Unity 系 RSS 最大 145 MiB。**テストは未実行・コンパイル未確認** |
+
+前回（c171f51）の不具合 2 件（check_env の途中終了、検証用コピーの所有者保持）は e4fa62e で修正済み。
+
+次: ライセンス復旧（cc-muse の restore_environment.sh）→ Android モジュール導入 → テスト再実行。
