@@ -77,3 +77,10 @@ secrets.*
 # ===== OS =====
 .DS_Store
 Thumbs.db
+
+# ===== apps/mobile: P0ProjectSetup が毎回生成する素材・シーン・XR 設定 =====
+/apps/mobile/Assets/Repet/Generated/
+/apps/mobile/Assets/Repet/Generated.meta
+# XR Plug-in Management・ARCore/ARKit 設定（P0ProjectSetup が生成）
+/apps/mobile/Assets/XR/
+/apps/mobile/Assets/XR.meta
