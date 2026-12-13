@@ -35,7 +35,7 @@ D37 合意（癒やし＋育成）。D38（自由交流主軸）・D06（セミ�
 - **Unity Personal ライセンスの Secrets 登録**（UNITY_LICENSE / UNITY_EMAIL / UNITY_PASSWORD。手順は ADR-0008）
 - ARCore 対応 Android 端末の用意（候補: 中古 Pixel 7a / 8a）
 - Muse の Step 1 構築完了の通知
-- 取り消し: Muse への Android モジュール導入依頼（Unity は Muse で実行しないため不要）
+- 取り消し: Muse への Android モジュール導入依頼（アプリのビルドは CI。Muse の Unity は資産の取り込み確認に限って使う）
 
 ## 自律判断した軽微事項
 
@@ -50,6 +50,5 @@ D37 合意（癒やし＋育成）。D38（自由交流主軸）・D06（セミ�
 - GameCI の 6000.3.10f1 イメージの有無、標準ランナーでの Android ビルドの容量・時間
 - iPhone Air の LiDAR 非搭載（見込み）
 - 国内の AR 対応端末比率（約 8〜9 割は粗い推定）
-- Muse の「Unity 未導入」報告と cc-muse 文書の食い違い
 
 最終更新: 2026-12-13
