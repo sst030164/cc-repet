@@ -26,7 +26,8 @@ sync_work_copy() {
   mkdir -p "$WORK"
   for d in Assets Packages ProjectSettings; do
     rm -rf "${WORK:?}/$d"
-    cp -a "$REPO/apps/mobile/$d" "$WORK/$d"
+    # 永続化領域では所有者の変更が拒否されるため（gid 65534 固定）、所有者は保持しない
+    cp -R --no-preserve=ownership --preserve=mode,timestamps "$REPO/apps/mobile/$d" "$WORK/$d"
   done
   echo "work copy: $WORK (commit $(git -C "$REPO" rev-parse --short HEAD))"
 }

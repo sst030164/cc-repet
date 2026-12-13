@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # P0-01: Android ビルドに必要なものの有無を読み取りだけで調べる。何も導入・変更しない。
 source "$(dirname "$0")/common.sh"
+# 調査用のため、個々のコマンドが失敗しても最後まで続ける
+set +e +o pipefail
 
 echo "== OS / memory / disk"
 uname -m; grep -E '^(MemTotal|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo; df -h /home/hatch | tail -1
